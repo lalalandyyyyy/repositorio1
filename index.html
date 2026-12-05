@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El Clubsito — Tu lugar dentro y fuera de la cancha</title>
+
+  <!-- Tailwind CSS v4 CDN Oficial -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <!-- Tipografías de respaldo estilísticas (Adobe Fonts / Google Fonts equivalentes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style type="text/tailwindcss">
+    @theme {
+      /* Paleta Oficial - Sistema de Diseño */
+      --color-club-dark: #002320;
+      --color-club-teal: #024441;
+      --color-club-lime: #88CC00;
+      --color-club-orange: #FB4E00;
+      --color-club-warm: #EDEAE8;
+
+      /* Familias Tipográficas */
+      --font-display: "Dazzle Unicase", "Montserrat", sans-serif;
+      --font-heading: "Finalsix", "Plus Jakarta Sans", sans-serif;
+      --font-body: "Forma DJR Desk", "Plus Jakarta Sans", sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #FFFFFF;
+      color: #002320;
+    }
+
+    .font-display {
+      font-family: var(--font-display);
+    }
+
+    .font-heading {
+      font-family: var(--font-heading);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-club-lime selection:text-club-dark">
+
+  <!-- =====================================================================
+       HEADER & NAVBAR RESPONSIVO (FLEXBOX NATIVO)
+       ===================================================================== -->
+  <header class="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-club-warm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Logotipo Horizontal (Contraste oscuro sobre fondo claro) -->
+      <a href="#inicio" class="flex items-center shrink-0 focus:outline-none" aria-label="Inicio El Clubsito">
+        <img 
+          src="./RECURSOS/LOGOTIPO-HORIZONTAL.png" 
+          alt="El Clubsito" 
+          class="h-8 sm:h-9 lg:h-10 w-auto object-contain"
+        />
+      </a>
+
+      <!-- Navegación Desktop (Flexbox) -->
+      <nav aria-label="Navegación principal" class="hidden lg:flex items-center gap-7 text-sm font-medium text-club-dark">
+        <a href="#nosotros" class="hover:text-club-orange transition-colors">Nosotros</a>
+        <a href="#espacios" class="hover:text-club-orange transition-colors">Instalaciones</a>
+        <a href="#membresias" class="hover:text-club-orange transition-colors">Membresías</a>
+        <a href="#faq" class="hover:text-club-orange transition-colors">Preguntas frecuentes</a>
+        <a href="#contacto" class="hover:text-club-orange transition-colors">Ubicación y contacto</a>
+      </nav>
+
+      <!-- Acciones Derecha (Flexbox) -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a 
+          href="#ubicacion" 
+          class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-semibold text-club-dark border border-club-warm hover:bg-club-warm/60 transition-colors"
+        >
+          Ver horarios
+        </a>
+        <a 
+          href="#membresias" 
+          class="inline-flex items-center justify-center px-4 py-2 sm:px-5 sm:py-2.5 rounded-lg text-xs sm:text-sm font-bold bg-club-lime text-club-dark hover:brightness-95 transition"
+        >
+          Únete ahora
+        </a>
+
+        <!-- Botón Hamburguesa Mobile -->
+        <button 
+          id="mobile-menu-btn"
+          type="button" 
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menú"
+          class="lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-club-dark hover:bg-club-warm transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path id="icon-open" stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            <path id="icon-close" class="hidden" stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Mobile (Flexbox columna) -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-club-warm px-4 py-5">
+      <nav class="flex flex-col gap-3 text-sm font-semibold text-club-dark">
+        <a href="#nosotros" class="py-2 px-3 rounded-lg hover:bg-club-warm/60">Nosotros</a>
+        <a href="#espacios" class="py-2 px-3 rounded-lg hover:bg-club-warm/60">Instalaciones</a>
+        <a href="#membresias" class="py-2 px-3 rounded-lg hover:bg-club-warm/60">Membresías</a>
+        <a href="#faq" class="py-2 px-3 rounded-lg hover:bg-club-warm/60">Preguntas frecuentes</a>
+        <a href="#contacto" class="py-2 px-3 rounded-lg hover:bg-club-warm/60">Ubicación y contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <!-- =====================================================================
+         1. HERO SECTION (ADAPTABLE: FONDO OSCURO EN DESKTOP / CLARO EN MOBILE)
+         ===================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-club-orange/10 via-white to-white lg:bg-none lg:bg-club-dark">
+      
+      <!-- Fondo Fotográfico + Gradiente Superpuesto en Desktop -->
+      <div class="hidden lg:block absolute inset-0 z-0">
+        <img 
+          src="./RECURSOS/PANTALLA2 WEB.jpg" 
+          alt="Canchas techadas de pádel y tenis El Clubsito" 
+          class="w-full h-full object-cover object-center opacity-45"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-club-dark via-club-dark/85 to-club-teal/55"></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-club-dark via-transparent to-club-dark/50"></div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:py-24">
+        <div class="max-w-3xl text-center lg:text-left mx-auto lg:mx-0">
+          <!-- Badge superior -->
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-club-orange/10 lg:bg-white/10 border border-club-orange/20 lg:border-white/15 mb-5">
+            <span class="w-2 h-2 rounded-full bg-club-orange"></span>
+            <span class="text-xs font-bold tracking-wider uppercase text-club-orange lg:text-club-warm">
+              Torreón, Coahuila • Club Deportivo y Social
+            </span>
+          </div>
+
+          <!-- H1 Principal (Dazzle Unicase / text-4xl+) -->
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-[1.05] text-club-dark lg:text-white">
+            TU LUGAR DENTRO <span class="text-club-orange">Y FUERA</span> DE LA CANCHA
+          </h1>
+
+          <p class="mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg text-club-dark/80 lg:text-club-warm/90 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Canchas techadas de pádel y tenis de nivel profesional, entrenamiento de alto rendimiento y una comunidad que transforma el juego.
+          </p>
+
+          <!-- Botones CTA (Flexbox) -->
+          <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4">
+            <a 
+              href="#membresias" 
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-bold bg-club-orange text-white lg:bg-club-lime lg:text-club-dark shadow-sm hover:brightness-95 transition"
+            >
+              Conoce nuestras membresías
+            </a>
+            <a 
+              href="#espacios" 
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl text-sm font-semibold text-club-dark lg:text-white bg-white lg:bg-white/10 border border-club-warm lg:border-white/20 hover:bg-club-warm/50 lg:hover:bg-white/20 transition"
+            >
+              Explorar instalaciones
+            </a>
+          </div>
+        </div>
+
+        <!-- Imagen Hero en Mobile (Debajo de CTAs como en MOBILE.jpg) -->
+        <div class="mt-8 lg:hidden rounded-2xl overflow-hidden shadow-md border border-club-warm">
+          <img 
+            src="https://images.unsplash.com/photo-1622279457486-62dcc4a431d6?auto=format&fit=crop&w=1000&q=80" 
+            alt="Canchas techadas de El Clubsito" 
+            class="w-full h-56 sm:h-72 object-cover"
+          />
+        </div>
+
+        <!-- 4 Tarjetas de Métricas Clave -->
+        <div class="mt-8 lg:mt-16 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="rounded-xl p-4 sm:p-5 bg-white lg:bg-club-teal/65 backdrop-blur-md border border-club-warm lg:border-white/15">
+            <span class="block font-display text-2xl sm:text-3xl font-black text-club-dark lg:text-white">8</span>
+            <span class="mt-1 block text-xs sm:text-sm text-club-dark/70 lg:text-club-warm/80">Canchas profesionales techadas</span>
+          </div>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-white lg:bg-club-teal/65 backdrop-blur-md border border-club-warm lg:border-white/15">
+            <span class="block font-display text-2xl sm:text-3xl font-black text-club-dark lg:text-white">3</span>
+            <span class="mt-1 block text-xs sm:text-sm text-club-dark/70 lg:text-club-warm/80">Áreas integrales de bienestar</span>
+          </div>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-white lg:bg-club-teal/65 backdrop-blur-md border border-club-warm lg:border-white/15">
+            <span class="block font-display text-2xl sm:text-3xl font-black text-club-orange">+450</span>
+            <span class="mt-1 block text-xs sm:text-sm text-club-dark/70 lg:text-club-warm/80">Socios activos en comunidad</span>
+          </div>
+
+          <div class="rounded-xl p-4 sm:p-5 bg-white lg:bg-club-teal/65 backdrop-blur-md border border-club-warm lg:border-white/15">
+            <span class="block font-display text-2xl sm:text-3xl font-black text-club-lime lg:text-white">12</span>
+            <span class="mt-1 block text-xs sm:text-sm text-club-dark/70 lg:text-club-warm/80">Torneos y clínicas anuales</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         2. NOSOTROS: DEPORTE, FORMACIÓN Y CONVIVENCIA
+         ===================================================================== -->
+    <section id="nosotros" class="py-14 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Encabezado de Sección (Flexbox responsivo) -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-club-orange">Nuestra esencia</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-club-dark mt-1">
+              Deporte, formación y convivencia.
+            </h2>
+          </div>
+          <p class="text-sm text-club-dark/75 max-w-md">
+            Un punto de encuentro diseñado para elevar tu nivel competitivo mientras disfrutas de un ambiente cálido y familiar.
+          </p>
+        </div>
+
+        <!-- Grid Principal: Tarjeta Destacada + 3 Pilares -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          
+          <!-- Columna Izquierda: Tarjeta Identidad El Clubsito -->
+          <div class="lg:col-span-5 flex flex-col justify-between rounded-2xl p-6 sm:p-7 bg-club-dark text-white lg:bg-club-warm/50 lg:text-club-dark border border-club-warm">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <!-- Logotipo Principal adaptado por contraste -->
+                <div class="w-12 h-12 rounded-xl bg-white lg:bg-club-teal flex items-center justify-center p-1.5 shrink-0">
+                  <img 
+                    src="./RECURSOS/LOGOTIPO-PRINCIPAL.png" 
+                    alt="Emblema El Clubsito" 
+                    class="w-full h-full object-contain lg:brightness-0 lg:invert"
+                  />
+                </div>
+                <div>
+                  <h3 class="font-heading text-xl font-bold">El alma de El Clubsito</h3>
+                  <span class="text-xs text-club-warm/75 lg:text-club-teal font-medium">Desde 2022 en Torreón</span>
+                </div>
+              </div>
+
+              <p class="text-sm leading-relaxed text-club-warm/90 lg:text-club-dark/80">
+                Nacimos con la visión de reunir lo mejor del pádel y el tenis bajo un mismo techo, sumando preparación física especializada y espacios sociales donde cada partido termina en buena compañía.
+              </p>
+            </div>
+
+            <!-- Sub-métricas inferiores -->
+            <div class="mt-6 pt-5 border-t border-white/15 lg:border-club-dark/10 grid grid-cols-3 gap-3 text-center lg:text-left">
+              <div>
+                <span class="block font-heading text-xl sm:text-2xl font-extrabold text-club-orange">98%</span>
+                <span class="text-[11px] text-club-warm/80 lg:text-club-dark/70">Satisfacción</span>
+              </div>
+              <div>
+                <span class="block font-heading text-xl sm:text-2xl font-extrabold text-white lg:text-club-dark">4</span>
+                <span class="text-[11px] text-club-warm/80 lg:text-club-dark/70">Categorías</span>
+              </div>
+              <div>
+                <span class="block font-heading text-xl sm:text-2xl font-extrabold text-club-lime lg:text-club-teal">100%</span>
+                <span class="text-[11px] text-club-warm/80 lg:text-club-dark/70">Techado</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: 3 Tarjetas de Pilares -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-4">
+            
+            <!-- Pilar 1 -->
+            <article class="rounded-2xl p-5 bg-white border border-club-warm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="w-9 h-9 rounded-lg bg-club-orange/10 text-club-orange flex items-center justify-center font-bold text-sm">01</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-club-orange/10 text-club-orange">Competencia</span>
+                </div>
+                <h3 class="font-heading text-lg font-bold text-club-dark">Torneos y Ligas</h3>
+                <p class="mt-2 text-sm text-club-dark/75 leading-relaxed">
+                  Calendario activo de retos internos, escaleras y torneos abiertos para todas las ramas y niveles.
+                </p>
+              </div>
+              <a href="#contacto" class="mt-5 inline-flex items-center text-xs font-bold text-club-orange hover:underline">
+                Ver calendario →
+              </a>
+            </article>
+
+            <!-- Pilar 2 -->
+            <article class="rounded-2xl p-5 bg-white border border-club-warm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="w-9 h-9 rounded-lg bg-club-teal/10 text-club-teal flex items-center justify-center font-bold text-sm">02</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-club-warm text-club-dark">Academia</span>
+                </div>
+                <h3 class="font-heading text-lg font-bold text-club-dark">Academia Formativa</h3>
+                <p class="mt-2 text-sm text-club-dark/75 leading-relaxed">
+                  Clínicas grupales y clases personalizadas con entrenadores certificados para niños, jóvenes y adultos.
+                </p>
+              </div>
+              <a href="#contacto" class="mt-5 inline-flex items-center text-xs font-bold text-club-teal hover:underline">
+                Conocer clases →
+              </a>
+            </article>
+
+            <!-- Pilar 3 -->
+            <article class="rounded-2xl p-5 bg-white border border-club-warm flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <span class="w-9 h-9 rounded-lg bg-club-lime/20 text-club-dark flex items-center justify-center font-bold text-sm">03</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-club-lime/25 text-club-dark">Comunidad</span>
+                </div>
+                <h3 class="font-heading text-lg font-bold text-club-dark">Ambiente Familiar</h3>
+                <p class="mt-2 text-sm text-club-dark/75 leading-relaxed">
+                  Convivencias de fin de semana, eventos sociales y espacios seguros pensados para toda la familia.
+                </p>
+              </div>
+              <a href="#espacios" class="mt-5 inline-flex items-center text-xs font-bold text-club-dark hover:underline">
+                Explorar áreas →
+              </a>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Bloque de Testimonios y Galería Social -->
+        <div class="mt-8 rounded-2xl p-6 sm:p-8 bg-club-warm/55 border border-club-warm">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-club-orange">Comunidad real</span>
+              <h3 class="font-heading text-xl font-bold text-club-dark">Lo que dicen nuestros socios</h3>
+            </div>
+            <span class="text-xs font-medium text-club-dark/70">Calificación promedio 4.9 ★ en Torreón</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+            <!-- Tarjeta Reseña -->
+            <div class="lg:col-span-5 rounded-xl p-5 bg-white border border-club-warm flex flex-col justify-between">
+              <div>
+                <div class="text-club-orange text-sm tracking-widest mb-3">★★★★★</div>
+                <p class="text-sm text-club-dark/85 leading-relaxed">
+                  “Las mejores canchas techadas de la ciudad. El ambiente después de jugar en El Tercer Set hace que siempre quieras quedarte un rato más.”
+                </p>
+              </div>
+              <div class="mt-4 pt-4 border-t border-club-warm flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-club-teal text-white flex items-center justify-center font-bold text-xs">
+                  AR
+                </div>
+                <div>
+                  <span class="block text-xs font-bold text-club-dark">Alejandro Rodríguez</span>
+                  <span class="block text-[11px] text-club-dark/65">Socio Plan Individual</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Dos Fotos de Comunidad -->
+            <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="relative rounded-xl overflow-hidden h-48 sm:h-auto min-h-[190px]">
+                <img 
+                  src="./RECURSOS/7BRANDBOOK DISEÑOS.jpg" 
+                  alt="Jugadores de pádel en El Clubsito" 
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-club-dark/90 to-transparent">
+                  <span class="text-xs font-semibold text-white">Partidos nocturnos iluminados</span>
+                </div>
+              </div>
+
+              <div class="relative rounded-xl overflow-hidden h-48 sm:h-auto min-h-[190px]">
+                <img 
+                  src="./RECURSOS/11BRANDBOOK DISEÑOS.jpg" 
+                  alt="Entrenamiento de tenis en cancha" 
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-club-dark/90 to-transparent">
+                  <span class="text-xs font-semibold text-white">Clínicas técnicas semanales</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         3. ESPACIOS E INSTALACIONES
+         ===================================================================== -->
+    <section id="espacios" class="py-14 lg:py-24 bg-club-warm/45 border-y border-club-warm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-club-orange">Instalaciones</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-club-dark mt-1">
+              Espacios diseñados para tu máximo rendimiento y desconexión
+            </h2>
+          </div>
+          <p class="text-sm text-club-dark/75 max-w-md">
+            Infraestructura certificada WPT e ITF complementada con gimnasio equipado y gastronomía casual.
+          </p>
+        </div>
+
+        <!-- Tarjeta Principal: Canchas de Pádel y Tenis -->
+        <article class="rounded-2xl bg-white border border-club-warm p-6 sm:p-8 shadow-xs mb-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+            
+            <!-- Info Izquierda -->
+            <div class="lg:col-span-6 order-2 lg:order-1">
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-club-teal/10 text-club-teal mb-3">
+                Área Principal
+              </span>
+              <h3 class="font-heading text-2xl font-extrabold text-club-dark">
+                Canchas de Pádel y Tenis
+              </h3>
+              <p class="mt-2 text-sm text-club-dark/75 leading-relaxed">
+                Superficies profesionales de última generación bajo techo térmico, diseñadas para jugar todo el año sin importar el clima de la Laguna.
+              </p>
+
+              <!-- Grid 2x2 de especificaciones -->
+              <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-club-warm/50 border border-club-warm">
+                  <span class="block text-xs font-bold text-club-dark">6 Canchas de Pádel</span>
+                  <span class="text-xs text-club-dark/70">Cristal templado panorámico WPT</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-club-warm/50 border border-club-warm">
+                  <span class="block text-xs font-bold text-club-dark">2 Canchas de Tenis</span>
+                  <span class="text-xs text-club-dark/70">Superficie rápida certificada ITF</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-club-warm/50 border border-club-warm">
+                  <span class="block text-xs font-bold text-club-dark">Iluminación LED</span>
+                  <span class="text-xs text-club-dark/70">Sin deslumbramiento nocturno</span>
+                </div>
+                <div class="p-3.5 rounded-xl bg-club-warm/50 border border-club-warm">
+                  <span class="block text-xs font-bold text-club-dark">Pro Shop Oficial</span>
+                  <span class="text-xs text-club-dark/70">Renta y venta de palas, pelotas y grip</span>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center gap-3">
+                <a 
+                  href="#contacto" 
+                  class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-club-dark text-white hover:bg-club-teal transition-colors"
+                >
+                  Reservar cancha ahora
+                </a>
+                <span class="text-xs text-club-dark/65">Horario: 6:00 AM – 11:30 PM</span>
+              </div>
+            </div>
+
+            <!-- Imagen Derecha -->
+            <div class="lg:col-span-6 order-1 lg:order-2">
+              <div class="relative rounded-2xl overflow-hidden h-64 sm:h-80 lg:h-96">
+                <img 
+                  src="./RECURSOS/PAGINA3.jpg" 
+                  alt="Canchas techadas de pádel azul" 
+                  class="w-full h-full object-cover"
+                />
+                <div class="absolute bottom-3 inset-x-3 sm:bottom-4 sm:inset-x-4 p-3.5 rounded-xl bg-white/95 backdrop-blur-sm border border-club-warm flex items-center justify-between gap-2">
+                  <div>
+                    <span class="block text-xs font-bold text-club-dark">Reserva digital inmediata</span>
+                    <span class="block text-[11px] text-club-dark/70">Disponibilidad en tiempo real para socios e invitados</span>
+                  </div>
+                  <span class="w-8 h-8 rounded-lg bg-club-lime text-club-dark flex items-center justify-center font-bold text-sm shrink-0">→</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- 2 Tarjetas Secundarias: Gimnasio + Restaurante Bar -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          
+          <!-- Gimnasio y Acondicionamiento -->
+          <article class="rounded-2xl bg-white border border-club-warm p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="rounded-xl overflow-hidden h-52 sm:h-60 mb-5">
+                <img 
+                  src="./RECURSOS/PAGINA4.jpg" 
+                  alt="Gimnasio equipado Eleiko en El Clubsito" 
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <h3 class="font-heading text-xl font-bold text-club-dark">Gimnasio y Acondicionamiento</h3>
+              <p class="mt-2 text-sm text-club-dark/75 leading-relaxed">
+                Área de fuerza, movilidad y prevención de lesiones equipada con línea profesional Eleiko para potenciar tu explosividad en cancha.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-club-dark/85">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-club-teal"></span>
+                  Equipamiento olímpico y funcional Eleiko
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-club-teal"></span>
+                  Rutinas enfocadas en deportes de raqueta
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-club-teal"></span>
+                  Vestidores completos con regaderas y lockers
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-club-warm flex items-center justify-between">
+              <span class="text-xs font-semibold text-club-teal">Incluido en membresías</span>
+              <a href="#membresias" class="text-xs font-bold text-club-dark hover:text-club-orange">Ver planes →</a>
+            </div>
+          </article>
+
+          <!-- Restaurante Bar El Tercer Set -->
+          <article class="rounded-2xl bg-white border border-club-warm p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="relative rounded-xl overflow-hidden h-52 sm:h-60 mb-5">
+                <img 
+                  src="./RECURSOS/PAGINA5.jpg" 
+                  alt="Platillos de El Tercer Set Restaurante Bar" 
+                  class="w-full h-full object-cover"
+                />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-bold bg-club-orange text-white">
+                  Abierto al público
+                </span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-club-dark">Restaurante Bar “El Tercer Set”</h3>
+              <p class="mt-2 text-sm text-club-dark/75 leading-relaxed">
+                Terraza con vista directa a las canchas centrales. Disfruta desayunos, snacks saludables, cortes, coctelería y transmisiones deportivas.
+              </p>
+              <ul class="mt-4 space-y-2 text-xs sm:text-sm text-club-dark/85">
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-club-orange"></span>
+                  Menú energético post-entrenamiento y comida casual
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-club-orange"></span>
+                  Barra de bebidas hidratantes, café y mixología
+                </li>
+                <li class="flex items-center gap-2">
+                  <span class="w-1.5 h-1.5 rounded-full bg-club-orange"></span>
+                  Pantallas para eventos deportivos y convivencia
+                </li>
+              </ul>
+            </div>
+            <div class="mt-6 pt-4 border-t border-club-warm flex items-center justify-between">
+              <a 
+                href="#contacto" 
+                class="inline-flex items-center justify-center px-4 py-2 rounded-lg text-xs font-bold bg-club-lime text-club-dark hover:brightness-95 transition"
+              >
+                Reservar mesa
+              </a>
+              <span class="text-xs text-club-dark/65">Martes a Domingo</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. MEMBRESÍAS Y PLANES
+         ===================================================================== -->
+    <section id="membresias" class="py-14 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <span class="text-xs font-bold uppercase tracking-widest text-club-orange">Membresías</span>
+          <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-club-dark mt-1">
+            Planes diseñados para cada estilo de vida deportivo
+          </h2>
+          <p class="mt-2 text-sm text-club-dark/75">
+            Elige la modalidad que mejor se adapte a tu ritmo de juego. Sin plazos forzosos ocultos.
+          </p>
+        </div>
+
+        <!-- 3 Columnas de Planes -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+          
+          <!-- Plan 1: Individual -->
+          <div class="rounded-2xl p-6 sm:p-7 bg-white border border-club-warm flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-club-warm text-club-dark">
+                Para jugadores activos
+              </span>
+              <h3 class="font-heading text-xl font-extrabold text-club-dark mt-4 uppercase">
+                Membresía Individual
+              </h3>
+              <p class="text-xs text-club-dark/70 mt-1">Acceso completo para un titular mayor de 18 años.</p>
+
+              <div class="my-6 pb-6 border-b border-club-warm flex items-baseline gap-1">
+                <span class="font-heading text-3xl sm:text-4xl font-extrabold text-club-dark">$1,800</span>
+                <span class="text-xs font-medium text-club-dark/65">MXN / mes</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-club-dark/85">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>Uso ilimitado de gimnasio y vestidores</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>Tarifa preferencial en renta de canchas de pádel y tenis</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>Prioridad de reserva con 7 días de anticipación</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>2 pases de invitado al mes sin costo</span>
+                </li>
+              </ul>
+            </div>
+
+            <a 
+              href="#contacto" 
+              class="mt-8 w-full inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold bg-club-orange text-white hover:brightness-95 transition"
+            >
+              Elegir plan individual
+            </a>
+          </div>
+
+          <!-- Plan 2: Familiar (Destacado) -->
+          <div class="rounded-2xl p-6 sm:p-7 bg-white border-2 border-club-orange shadow-md flex flex-col justify-between relative">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-club-orange/10 text-club-orange">
+                  Más popular
+                </span>
+                <span class="text-xs font-bold text-club-teal">Ahorro 25%</span>
+              </div>
+              <h3 class="font-heading text-xl font-extrabold text-club-dark mt-4 uppercase">
+                Membresía Familiar
+              </h3>
+              <p class="text-xs text-club-dark/70 mt-1">Titular, cónyuge e hijos menores de 21 años.</p>
+
+              <div class="my-6 pb-6 border-b border-club-warm flex items-baseline gap-1">
+                <span class="font-heading text-3xl sm:text-4xl font-extrabold text-club-dark">$4,450</span>
+                <span class="text-xs font-medium text-club-dark/65">MXN / mes</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-club-dark/85">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-orange font-bold">✓</span>
+                  <span>Todos los beneficios del plan individual para hasta 4 integrantes</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-orange font-bold">✓</span>
+                  <span>15% de descuento en Academia Infantil y Juvenil</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-orange font-bold">✓</span>
+                  <span>Inscripción preferencial en torneos familiares</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-orange font-bold">✓</span>
+                  <span>4 pases de invitado al mes y acceso a eventos especiales</span>
+                </li>
+              </ul>
+            </div>
+
+            <a 
+              href="#contacto" 
+              class="mt-8 w-full inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold bg-club-orange text-white shadow-sm hover:brightness-95 transition"
+            >
+              Solicitar plan familiar
+            </a>
+          </div>
+
+          <!-- Plan 3: Pareja / Dúo -->
+          <div class="rounded-2xl p-6 sm:p-7 bg-white border border-club-warm flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-club-lime/25 text-club-dark">
+                Para jugar en equipo
+              </span>
+              <h3 class="font-heading text-xl font-extrabold text-club-dark mt-4 uppercase">
+                Membresía Dúo
+              </h3>
+              <p class="text-xs text-club-dark/70 mt-1">Ideal para parejas o compañeros habituales de juego.</p>
+
+              <div class="my-6 pb-6 border-b border-club-warm flex items-baseline gap-1">
+                <span class="font-heading text-3xl sm:text-4xl font-extrabold text-club-dark">$3,250</span>
+                <span class="text-xs font-medium text-club-dark/65">MXN / mes</span>
+              </div>
+
+              <ul class="space-y-3 text-sm text-club-dark/85">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>Acceso completo para 2 titulares registrados</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>Gimnasio, regaderas y zona de recuperación incluidos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>Descuento en clínicas de pareja y torneos mixtos</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-club-teal font-bold">✓</span>
+                  <span>3 pases de invitado compartidos al mes</span>
+                </li>
+              </ul>
+            </div>
+
+            <a 
+              href="#contacto" 
+              class="mt-8 w-full inline-flex items-center justify-center px-5 py-3 rounded-xl text-sm font-bold bg-club-orange text-white hover:brightness-95 transition"
+            >
+              Elegir plan dúo
+            </a>
+          </div>
+
+        </div>
+
+        <!-- =================================================================
+             5. PREGUNTAS FRECUENTES (FAQ) + FORMULARIO DE CONTACTO / PASE
+             ================================================================= -->
+        <div id="faq" class="mt-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          
+          <!-- Acordeón FAQ (Izquierda) -->
+          <div class="lg:col-span-6">
+            <span class="text-xs font-bold uppercase tracking-widest text-club-orange">Dudas comunes</span>
+            <h3 class="font-heading text-2xl font-extrabold text-club-dark mt-1 mb-5">
+              Preguntas y Respuestas
+            </h3>
+
+            <div class="space-y-3">
+              <details class="group rounded-xl border border-club-warm bg-white p-4" open>
+                <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-bold text-club-dark">
+                  <span>¿Necesito membresía para rentar una cancha?</span>
+                  <span class="text-club-orange transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <p class="mt-2.5 text-xs sm:text-sm text-club-dark/75 leading-relaxed">
+                  No es indispensable. Contamos con horarios abiertos al público general, aunque los socios disfrutan de tarifas preferenciales y reserva anticipada.
+                </p>
+              </details>
+
+              <details class="group rounded-xl border border-club-warm bg-white p-4">
+                <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-bold text-club-dark">
+                  <span>¿Cuentan con renta de palas, raquetas y pelotas?</span>
+                  <span class="text-club-orange transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <p class="mt-2.5 text-xs sm:text-sm text-club-dark/75 leading-relaxed">
+                  Sí, en nuestra Pro Shop tenemos palas de pádel y raquetas de tenis en renta por partido, además de venta de botes de pelotas y accesorios.
+                </p>
+              </details>
+
+              <details class="group rounded-xl border border-club-warm bg-white p-4">
+                <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-bold text-club-dark">
+                  <span>¿Hay clases para principiantes o niños?</span>
+                  <span class="text-club-orange transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <p class="mt-2.5 text-xs sm:text-sm text-club-dark/75 leading-relaxed">
+                  Claro. Nuestra academia tiene grupos divididos por edad y nivel, desde iniciación infantil hasta perfeccionamiento táctico para adultos.
+                </p>
+              </details>
+
+              <details class="group rounded-xl border border-club-warm bg-white p-4">
+                <summary class="flex items-center justify-between cursor-pointer list-none text-sm font-bold text-club-dark">
+                  <span>¿Cómo puedo agendar un recorrido o clase muestra?</span>
+                  <span class="text-club-orange transition-transform group-open:rotate-180">⌄</span>
+                </summary>
+                <p class="mt-2.5 text-xs sm:text-sm text-club-dark/75 leading-relaxed">
+                  Completa el formulario adjunto con tus datos y nuestro equipo de atención a socios te contactará el mismo día para coordinar tu visita.
+                </p>
+              </details>
+            </div>
+          </div>
+
+          <!-- Formulario de Atención y Pase de Visita (Derecha) -->
+          <div id="contacto" class="lg:col-span-6 rounded-2xl p-6 sm:p-8 bg-club-warm/60 border border-club-warm">
+            <span class="text-xs font-bold uppercase tracking-wider text-club-teal">Agenda tu visita</span>
+            <h3 class="font-heading text-xl sm:text-2xl font-extrabold text-club-dark mt-1">
+              Solicita información o un pase de prueba
+            </h3>
+            <p class="text-xs sm:text-sm text-club-dark/75 mt-1 mb-6">
+              Déjanos tus datos y conoce nuestras instalaciones sin compromiso.
+            </p>
+
+            <form action="#" method="POST" class="space-y-4">
+              <div>
+                <label for="nombre" class="block text-xs font-bold text-club-dark mb-1">Nombre completo</label>
+                <input 
+                  id="nombre" 
+                  name="nombre" 
+                  type="text" 
+                  required
+                  placeholder="Ej. Sofía Martínez" 
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-club-warm text-sm text-club-dark focus:outline-none focus:border-club-teal"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="telefono" class="block text-xs font-bold text-club-dark mb-1">WhatsApp / Teléfono</label>
+                  <input 
+                    id="telefono" 
+                    name="telefono" 
+                    type="tel" 
+                    required
+                    placeholder="871 000 0000" 
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-club-warm text-sm text-club-dark focus:outline-none focus:border-club-teal"
+                  />
+                </div>
+                <div>
+                  <label for="interes" class="block text-xs font-bold text-club-dark mb-1">Área de interés</label>
+                  <select 
+                    id="interes" 
+                    name="interes" 
+                    class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-club-warm text-sm text-club-dark focus:outline-none focus:border-club-teal"
+                  >
+                    <option>Membresía Individual</option>
+                    <option>Membresía Familiar</option>
+                    <option>Membresía Dúo</option>
+                    <option>Renta de canchas / Clases</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="mensaje" class="block text-xs font-bold text-club-dark mb-1">Mensaje o horario preferido</label>
+                <textarea 
+                  id="mensaje" 
+                  name="mensaje" 
+                  rows="3" 
+                  placeholder="Cuéntanos qué día te gustaría visitarnos..." 
+                  class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-club-warm text-sm text-club-dark focus:outline-none focus:border-club-teal"
+                ></textarea>
+              </div>
+
+              <button 
+                type="submit" 
+                class="w-full py-3.5 px-6 rounded-xl text-sm font-bold bg-club-dark lg:bg-club-orange text-white hover:brightness-95 transition cursor-pointer"
+              >
+                Enviar solicitud
+              </button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         6. UBICACIÓN Y CONTACTO DIRECTO
+         ===================================================================== -->
+    <section id="ubicacion" class="py-14 lg:py-24 bg-club-warm/45 border-t border-club-warm">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-widest text-club-orange">Visítanos</span>
+            <h2 class="font-heading text-2xl sm:text-3xl font-extrabold text-club-dark mt-1">
+              Ven a vivir la experiencia de El Clubsito
+            </h2>
+          </div>
+          <p class="text-sm text-club-dark/75 max-w-md">
+            Ubicación estratégica en Torreón con estacionamiento privado y seguridad permanente.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          
+          <!-- Columna Izquierda: Datos de Contacto y Horarios -->
+          <div class="lg:col-span-5 rounded-2xl bg-white border border-club-warm p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="flex items-center gap-3 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-club-teal flex items-center justify-center p-1.5">
+                  <img 
+                    src="./RECURSOS/LOGOTIPO-PRINCIPAL.png" 
+                    alt="El Clubsito" 
+                    class="w-full h-full object-contain brightness-0 invert"
+                  />
+                </div>
+                <div>
+                  <h3 class="font-heading text-lg font-bold text-club-dark">El Clubsito Torreón</h3>
+                  <span class="text-xs text-club-dark/65">Club de Pádel, Tenis y Bienestar</span>
+                </div>
+              </div>
+
+              <!-- Tarjetas rápidas de contacto -->
+              <div class="space-y-2.5">
+                <a href="https://maps.google.com" target="_blank" rel="noopener" class="block p-3.5 rounded-xl bg-club-dark text-white hover:bg-club-teal transition">
+                  <span class="block text-[11px] uppercase tracking-wider text-club-lime font-bold">Dirección</span>
+                  <span class="text-xs sm:text-sm font-medium">Zona Norte / Senderos, Torreón, Coahuila</span>
+                </a>
+
+                <div class="p-3.5 rounded-xl bg-club-warm/50 border border-club-warm">
+                  <span class="block text-[11px] uppercase tracking-wider text-club-teal font-bold">WhatsApp Recepción</span>
+                  <span class="text-xs sm:text-sm font-semibold text-club-dark">+52 (871) 234 5678</span>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-club-warm/50 border border-club-warm">
+                  <span class="block text-[11px] uppercase tracking-wider text-club-orange font-bold">Correo Electrónico</span>
+                  <span class="text-xs sm:text-sm font-semibold text-club-dark">hola@elClubsito.mx</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabla de Horarios -->
+            <div class="pt-4 border-t border-club-warm text-xs space-y-2">
+              <div class="flex justify-between">
+                <span class="font-bold text-club-dark">Lunes a Viernes</span>
+                <span class="text-club-dark/75">6:00 AM – 11:30 PM</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-bold text-club-dark">Sábados</span>
+                <span class="text-club-dark/75">7:00 AM – 10:00 PM</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="font-bold text-club-dark">Domingos</span>
+                <span class="text-club-dark/75">8:00 AM – 8:00 PM</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Mapa Interactivo / Vista de Ubicación -->
+          <div class="lg:col-span-7 rounded-2xl bg-white border border-club-warm p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h3 class="font-heading text-lg font-bold text-club-dark">Cómo llegar</h3>
+                <p class="text-xs text-club-dark/70">A 5 minutos de Blvd. Independencia y Periférico Raúl López Sánchez</p>
+              </div>
+              <a 
+                href="https://maps.google.com/?q=Torreon,Coahuila" 
+                target="_blank" 
+                rel="noopener"
+                class="inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold bg-club-orange text-white hover:brightness-95 transition"
+              >
+                Abrir en Maps ↗
+              </a>
+            </div>
+
+            <!-- Contenedor Mapa Estilizado -->
+            <div class="relative rounded-xl overflow-hidden bg-club-warm h-64 sm:h-80 border border-club-warm">
+              <iframe 
+                title="Mapa ubicación El Clubsito Torreón"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=-103.4450%2C25.5450%2C-103.3850%2C25.5850&amp;layer=mapnik&amp;marker=25.5650%2C-103.4150" 
+                class="w-full h-full border-0 grayscale-[20%] contrast-95"
+                loading="lazy"
+              ></iframe>
+              <div class="absolute bottom-3 left-3 px-3.5 py-2 rounded-xl bg-white/95 backdrop-blur-xs shadow-sm border border-club-warm flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-club-orange"></span>
+                <span class="text-xs font-bold text-club-dark">El Clubsito • Estacionamiento sin costo</span>
+              </div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-club-dark/75">
+              <span>✓ Acceso controlado</span>
+              <span>✓ Cajones preferentes</span>
+              <span>✓ Área segura para bicicletas</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       FOOTER (ADAPTABLE: FONDO OSCURO EN MOBILE / CLARO EN DESKTOP)
+       ===================================================================== -->
+  <footer class="bg-club-dark text-white lg:bg-white lg:text-club-dark border-t border-club-warm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-10 border-b border-white/15 lg:border-club-warm">
+        
+        <!-- Marca y Descripción -->
+        <div class="lg:col-span-5">
+          <!-- Logotipo Horizontal invertido en Mobile (fondo #002320) y original en Desktop (fondo blanco) -->
+          <img 
+            src="./RECURSOS/LOGOTIPO-HORIZONTAL.png" 
+            alt="El Clubsito" 
+            class="h-9 w-auto object-contain brightness-0 invert lg:brightness-100 lg:invert-0"
+          />
+          <p class="mt-4 text-xs sm:text-sm text-club-warm/80 lg:text-club-dark/70 max-w-sm leading-relaxed">
+            El punto de encuentro deportivo y social en Torreón. Canchas techadas de pádel y tenis, entrenamiento funcional y gastronomía.
+          </p>
+        </div>
+
+        <!-- Columna Enlaces 1 -->
+        <div class="lg:col-span-2">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-3">El Clubsito</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-club-warm/80 lg:text-club-dark/75">
+            <li><a href="#nosotros" class="hover:text-club-lime lg:hover:text-club-orange transition">Nosotros</a></li>
+            <li><a href="#espacios" class="hover:text-club-lime lg:hover:text-club-orange transition">Canchas y Gimnasio</a></li>
+            <li><a href="#espacios" class="hover:text-club-lime lg:hover:text-club-orange transition">El Tercer Set</a></li>
+            <li><a href="#membresias" class="hover:text-club-lime lg:hover:text-club-orange transition">Membresías</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Enlaces 2 -->
+        <div class="lg:col-span-3">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-3">Servicios</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-club-warm/80 lg:text-club-dark/75">
+            <li><a href="#contacto" class="hover:text-club-lime lg:hover:text-club-orange transition">Renta de canchas</a></li>
+            <li><a href="#contacto" class="hover:text-club-lime lg:hover:text-club-orange transition">Academia infantil y juvenil</a></li>
+            <li><a href="#contacto" class="hover:text-club-lime lg:hover:text-club-orange transition">Torneos corporativos</a></li>
+            <li><a href="#faq" class="hover:text-club-lime lg:hover:text-club-orange transition">Reglamento interno</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna Redes -->
+        <div class="lg:col-span-2">
+          <h4 class="font-heading text-sm font-bold uppercase tracking-wider mb-3">Comunidad</h4>
+          <ul class="space-y-2 text-xs sm:text-sm text-club-warm/80 lg:text-club-dark/75">
+            <li><a href="#contacto" class="hover:text-club-lime lg:hover:text-club-orange transition">Instagram</a></li>
+            <li><a href="#contacto" class="hover:text-club-lime lg:hover:text-club-orange transition">Facebook</a></li>
+            <li><a href="#contacto" class="hover:text-club-lime lg:hover:text-club-orange transition">TikTok</a></li>
+            <li><a href="#ubicacion" class="hover:text-club-lime lg:hover:text-club-orange transition">Ubicación</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-club-warm/65 lg:text-club-dark/60">
+        <p>© 2026 El Clubsito Torreón. Todos los derechos reservados.</p>
+        <div class="flex items-center gap-5">
+          <a href="#faq" class="hover:underline">Aviso de privacidad</a>
+          <a href="#faq" class="hover:underline">Términos y condiciones</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script ligero para menú móvil con Flexbox -->
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('icon-open');
+    const iconClose = document.getElementById('icon-close');
+
+    menuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden', !isHidden);
+      mobileMenu.classList.toggle('flex', isHidden);
+      iconOpen.classList.toggle('hidden', isHidden);
+      iconClose.classList.toggle('hidden', !isHidden);
+      menuBtn.setAttribute('aria-expanded', String(isHidden));
+    });
+
+    // Cerrar menú al hacer clic en cualquier enlace móvil
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+</body>
+</html>
