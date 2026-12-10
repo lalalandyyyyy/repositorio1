@@ -4,6 +4,9 @@ Implementación responsiva (Mobile-First & Desktop) de la cabecera principal (`<
 
 ---
 
+## URL
+https://lalalandyyyyy.github.io/repositorio1/
+
 ## 📋 Características principales
 
 * **HTML5 Semántico:** Uso estricto de etiquetas estructurales (`<header>`, `<nav>`, `<main>`, `<section>`) para accesibilidad y SEO.
